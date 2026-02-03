@@ -1,7 +1,11 @@
 #include<cstdio>
 #include<cstdlib>
-int main(){
-	printf("Hello World!\n");
+int main(int argc,char* argv[]) {
+	for (int i = 0; i < argc; i++) {
+		printf("argv[i]");
+
+		printf("\n");
+	}
 	system("pause");
 
 
