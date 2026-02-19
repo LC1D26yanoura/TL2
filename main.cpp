@@ -1,13 +1,35 @@
-#include<cstdio>
-#include<cstdlib>
-int main(int argc,char* argv[]) {
-	for (int i = 0; i < argc; i++) {
-		printf("argv[i]");
+#include <cstdio>
+#include <cstdlib>
+#include <cassert>
+#include "TextureConverter.h"
 
-		printf("\n");
-	}
-	system("pause");
+enum Argument {
+    kApplicationPath = 0,
+    kFilePath,
 
+    NumArgument
+};
 
-	return 0;
+int main(int argc, char* argv[]) {
+
+    for (int i = 0; i < argc; i++) {
+        printf(argv[i]);
+        printf("\n");
+    }
+
+    assert(argc >= NumArgument);
+
+    HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    assert(SUCCEEDED(hr));
+
+    // テクスチャコンバータ
+    TextureConverter converter;
+
+    // テクスチャ変換
+    converter.ConvertTextureWICToDDS(argv[kFilePath]);
+
+    CoUninitialize();
+
+    system("pause");
+    return 0;
 }
